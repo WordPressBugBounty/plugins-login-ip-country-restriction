@@ -1,7 +1,7 @@
 == Changelog ==
 
 = 6.8.3 =
-* Tested up to 7.1
+* Tested up to 7.1.3
 * Security hardening: validate the detected IP, capability check on settings save
 * Added the opt-in option to trust the Cloudflare visitor IP header (existing installs keep the current behavior until settings are saved)
 * Fixed the multisite transients cleanup query
@@ -11,7 +11,7 @@
 * Lower timeout and proper Accept header for IP lookups
 
 = 6.8.2 =
-* Tested up to 7.0
+* Tested up to 7.0.7
 
 = 6.8.1 =
 * Tested up to 6.8.3

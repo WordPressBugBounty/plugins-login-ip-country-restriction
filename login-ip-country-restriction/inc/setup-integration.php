@@ -13,6 +13,20 @@ defined( 'ABSPATH' ) || exit;
 
 $lookups     = self::get_available_lookups();
 $integration = get_option( SISANU_RCIL_DB_OPTION . '_integration', [] );
+$method      = self::detection_method();
+$title_class = [];
+foreach ( $lookups as $l_type => $l_endpoint ) {
+	$class_string = '';
+	if ( ! empty( $l_endpoint ) ) {
+		$class_string .= ' with-accent';
+	}
+
+	if ( ! empty( $method ) && ! empty( substr_count( $method, $l_type ) ) ) {
+		$class_string .= ' with-activity';
+	}
+
+	$title_class[ $l_type ] = trim( $class_string );
+}
 ?>
 
 <div class="box">
@@ -22,7 +36,7 @@ $integration = get_option( SISANU_RCIL_DB_OPTION . '_integration', [] );
 
 	<hr>
 
-	<h2 class="as-title with-accent">ipapi.co</h2>
+	<h2 class="as-title as-integration-title <?php echo esc_attr( $title_class['ipapi'] ?? '' ); ?>">ipapi.co</h2>
 	<div class="contents">
 		<div class="box">
 			<?php
@@ -50,7 +64,7 @@ $integration = get_option( SISANU_RCIL_DB_OPTION . '_integration', [] );
 
 	<br>
 
-	<h2 class="as-title<?php echo esc_attr( ! empty( $lookups['geolocated'] ) ? ' with-accent' : '' ); ?>">geolocated.io</h2>
+	<h2 class="as-title as-integration-title <?php echo esc_attr( $title_class['geolocated'] ?? '' ); ?>">geolocated.io</h2>
 	<div class="contents">
 		<div class="box">
 			<?php
@@ -80,7 +94,7 @@ $integration = get_option( SISANU_RCIL_DB_OPTION . '_integration', [] );
 
 	<hr>
 
-	<h2 class="as-title<?php echo esc_attr( ! empty( $lookups['ip2location'] ) ? ' with-accent' : '' ); ?>">ip2location.io</h2>
+	<h2 class="as-title as-integration-title <?php echo esc_attr( $title_class['ip2location'] ?? '' ); ?>">ip2location.io</h2>
 	<div class="contents">
 		<div class="box">
 			<?php
@@ -103,7 +117,7 @@ $integration = get_option( SISANU_RCIL_DB_OPTION . '_integration', [] );
 
 	<hr>
 
-	<h2 class="as-title<?php echo esc_attr( ! empty( $lookups['geoplugin'] ) ? ' with-accent' : '' ); ?>">geoplugin.com</h2>
+	<h2 class="as-title as-integration-title <?php echo esc_attr( $title_class['geoplugin'] ?? '' ); ?>">geoplugin.com</h2>
 	<div class="contents">
 		<div class="box">
 			<?php

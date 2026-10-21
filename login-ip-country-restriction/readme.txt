@@ -2,8 +2,8 @@
 Contributors: Iulia Cazan
 Tags: country restriction, login restriction, block country, block IP, country firewall
 Requires at least: 5.1
-Tested up to: 7.1
-Stable tag: 6.8.3
+Tested up to: 7.2
+Stable tag: 6.8.4
 Requires PHP: 7.4
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
@@ -70,7 +70,7 @@ If you accidentally lock yourself out by misconfiguring your country or IP white
 3. Country restriction panel with simple multi-select dropdowns for whitelists and blacklists.
 4. Redirect settings to manage blocked visitors.
 5. Tools layout for importing/exporting configurations and reviewing debug details.
-
+6. Integration settings and details.
 
 == License ==
 This program is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
@@ -82,14 +82,9 @@ None
 
 == Changelog ==
 
-= 6.8.3 =
-* Tested up to 7.1
-* Security hardening: validate the detected IP, capability check on settings save
-* Added the opt-in option to trust the Cloudflare visitor IP header (existing installs keep the current behavior until settings are saved)
-* Fixed the multisite transients cleanup query
-* Fixed the registration redirect also applying to the login page
-* Pro: WooCommerce customers countries collection is compatible with HPOS order storage (the classic storage is still supported)
-* Pro: the lockout duration now locks the user out after a restricted login attempt (the country lookup cache is now fixed at 1 hour); saving the settings clears the lockouts
-* Lower timeout and proper Accept header for IP lookups
+= 6.8.4 =
+* Tested up to 7.2
+* Highlighted the currently active detection method in the intergation tab
+* Assets updates
 
 See the full [changelog](changelog.txt) for detailed information on changes made in the earlier versions.

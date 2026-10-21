@@ -5,7 +5,7 @@
  * Description: This plugin hooks in the authenticate filter. By default, the plugin is set to allow all access and you can configure the plugin to allow the login only from some specified IPs or the specified countries. PLEASE MAKE SURE THAT YOU CONFIGURE THE PLUGIN TO ALLOW YOUR OWN ACCESS. If you set a restriction by IP, then you have to add your own IP (if you are using the plugin in a local setup the IP is 127.0.0.1 or ::1, this is added in your list by default). If you set a restriction by country, then you have to select from the list of countries at least your country. The both types of restrictions work independent, so you can set only one type of restriction or both if you want.
  * Text Domain: slicr
  * Domain Path: /langs
- * Version:     6.8.3
+ * Version:     6.8.4
  * Author:      Iulia Cazan
  * Author URI:  https://profiles.wordpress.org/iulia-cazan
  * Donate link: https://www.paypal.com/cgi-bin/webscr?cmd=_s-xclick&hosted_button_id=JJA37EHZXWUTJ
@@ -37,8 +37,8 @@ defined( 'ABSPATH' ) || exit;
 
 // Define the plugin version.
 define( 'SISANU_RCIL_DB_OPTION', 'sisanu_rcil' );
-define( 'SISANU_RCIL_CURRENT_DB_VERSION', 6.83 );
-define( 'SISANU_RCIL_PLUGIN_VER_TEXT', '6.8.3' );
+define( 'SISANU_RCIL_CURRENT_DB_VERSION', 6.84 );
+define( 'SISANU_RCIL_PLUGIN_VER_TEXT', '6.8.4' );
 define( 'SISANU_RCIL_SLUG', 'slicr' );
 define( 'SISANU_RCIL_DIR', trailingslashit( plugin_dir_path( __FILE__ ) ) );
 define( 'SISANU_RCIL_URL', trailingslashit( plugins_url( '/', plugin_basename( __FILE__ ) ) ) );
@@ -1282,7 +1282,6 @@ class SISANU_Restrict_Country_IP_Login {
 
 			// The default API.
 			$available_lookups['ipapi'] = 'https://ipapi.co/{IP}/json/';
-
 			if ( ! empty( $integration['geolocated']['apikey'] )
 				&& ! empty( $integration['geolocated']['endpoint'] ) ) {
 				$available_lookups['geolocated'] = 'https://' . $integration['geolocated']['endpoint'] . '/ip/{IP}?api-key=' . $integration['geolocated']['apikey'];
