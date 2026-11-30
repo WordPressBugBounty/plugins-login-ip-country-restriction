@@ -5,7 +5,7 @@
  * Description: This plugin hooks in the authenticate filter. By default, the plugin is set to allow all access and you can configure the plugin to allow the login only from some specified IPs or the specified countries. PLEASE MAKE SURE THAT YOU CONFIGURE THE PLUGIN TO ALLOW YOUR OWN ACCESS. If you set a restriction by IP, then you have to add your own IP (if you are using the plugin in a local setup the IP is 127.0.0.1 or ::1, this is added in your list by default). If you set a restriction by country, then you have to select from the list of countries at least your country. The both types of restrictions work independent, so you can set only one type of restriction or both if you want.
  * Text Domain: slicr
  * Domain Path: /langs
- * Version:     6.8.4
+ * Version:     6.8.5
  * Author:      Iulia Cazan
  * Author URI:  https://profiles.wordpress.org/iulia-cazan
  * Donate link: https://www.paypal.com/cgi-bin/webscr?cmd=_s-xclick&hosted_button_id=JJA37EHZXWUTJ
@@ -37,8 +37,8 @@ defined( 'ABSPATH' ) || exit;
 
 // Define the plugin version.
 define( 'SISANU_RCIL_DB_OPTION', 'sisanu_rcil' );
-define( 'SISANU_RCIL_CURRENT_DB_VERSION', 6.84 );
-define( 'SISANU_RCIL_PLUGIN_VER_TEXT', '6.8.4' );
+define( 'SISANU_RCIL_CURRENT_DB_VERSION', 6.85 );
+define( 'SISANU_RCIL_PLUGIN_VER_TEXT', '6.8.5' );
 define( 'SISANU_RCIL_SLUG', 'slicr' );
 define( 'SISANU_RCIL_DIR', trailingslashit( plugin_dir_path( __FILE__ ) ) );
 define( 'SISANU_RCIL_URL', trailingslashit( plugins_url( '/', plugin_basename( __FILE__ ) ) ) );
@@ -581,8 +581,8 @@ class SISANU_Restrict_Country_IP_Login {
 	public static function admin_menu() {
 		add_submenu_page(
 			'options-general.php',
-			'<div class="dashicons dashicons-admin-site"></div> ' . esc_html__( 'Login IP & Country Restriction Settings', 'slicr' ),
-			'<div class="dashicons dashicons-admin-site"></div> ' . esc_html__( 'Login IP & Country Restriction Settings', 'slicr' ),
+			esc_html__( 'Login IP & Country Restriction Settings', 'slicr' ),
+			esc_html__( 'Login IP & Country Restriction Settings', 'slicr' ),
 			'manage_options',
 			'login-ip-country-restriction-settings',
 			[ get_called_class(), 'login_ip_country_restriction_settings' ]
@@ -626,7 +626,8 @@ class SISANU_Restrict_Country_IP_Login {
 		$setup = [ '_allow_countries', '_allow_ips', '_block_countries', '_block_ips', '_custom_redirects', '_bypass_roles', '_settings' ];
 
 		foreach ( $data as $slug => $item ) {
-			if ( in_array( $slug, $setup, true ) ) {
+			// All the settings are arrays. A string value that looks serialized would be turned into an object when the option is read.
+			if ( in_array( $slug, $setup, true ) && is_array( $item ) ) {
 				update_option( SISANU_RCIL_DB_OPTION . $slug, $item );
 			}
 		}

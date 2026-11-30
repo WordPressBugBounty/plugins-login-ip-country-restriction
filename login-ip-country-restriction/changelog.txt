@@ -1,5 +1,15 @@
 == Changelog ==
 
+= 6.8.5 =
+* Tested up to 7.2
+* PHP 8.5 compatibility checks
+* Hardened the settings import: a value that is not an array (for example a string that looks serialized) is ignored, it would have been turned into an object when the setting is read
+
+= 6.8.4 =
+* Tested up to 7.2
+* Highlighted the currently active detection method in the intergation tab
+* Assets updates
+
 = 6.8.3 =
 * Tested up to 7.1.3
 * Security hardening: validate the detected IP, capability check on settings save
