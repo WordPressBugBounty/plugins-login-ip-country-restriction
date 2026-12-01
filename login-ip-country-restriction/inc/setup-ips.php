@@ -48,7 +48,7 @@ defined( 'ABSPATH' ) || exit;
 
 		<p>
 			<?php esc_html_e( 'Separate the IPs with comma if there are more.', 'slicr' ); ?>
-			<?php esc_html_e( 'For IP ranges, use ~ (ex: 192.168.0.~).', 'slicr' ); ?>
+			<?php esc_html_e( 'For IPv4 ranges, use ~ (ex: 192.168.0.~ or 192.168.~.~).', 'slicr' ); ?>
 		</p>
 		<?php
 		$list_ip   = self::$allowed_ips;
@@ -61,9 +61,8 @@ defined( 'ABSPATH' ) || exit;
 		<textarea
 			aria-labelledby="_title_allow_ip_restrict"
 			name="_login_ip_country_restriction_settings[allow_ip_restrict]"
-			placeholder="11.11.11.11,22.22.22.~,33.33.33.33"
+			placeholder="11.11.11.11,22.22.22.~,33.33.~.~"
 			class="wide" rows="2"><?php echo esc_html( implode( ', ', $list_ip ) ); ?></textarea>
-
 		<p>
 			<?php esc_html_e( '* means any IP, you must remove it from the list if you want to apply a restriction.', 'slicr' ); ?>
 		</p>
@@ -77,12 +76,12 @@ defined( 'ABSPATH' ) || exit;
 		</h3>
 		<p>
 			<?php esc_html_e( 'Separate the IPs with comma if there are more.', 'slicr' ); ?>
-			<?php esc_html_e( 'For IP ranges, use ~ (ex: 192.168.0.~).', 'slicr' ); ?>
+			<?php esc_html_e( 'For IPv4 ranges, use ~ (ex: 192.168.0.~ or 192.168.~.~).', 'slicr' ); ?>
 		</p>
 		<textarea
 			aria-labelledby="_title_block_ip_restrict"
 			name="_login_ip_country_restriction_settings[allow_ip_block]"
-			placeholder="11.11.11.11,22.22.22.~,33.33.33.33"
+			placeholder="11.11.11.11,22.22.22.~,33.33.~.~"
 			class="wide" rows="2"><?php echo esc_html( implode( ', ', self::$blocked_ips ) ); ?></textarea>
 	</div>
 

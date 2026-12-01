@@ -1,6 +1,6 @@
 msgid ""
 msgstr ""
-"Project-Id-Version: Login IP & Country Restriction 6.7.0\n"
+"Project-Id-Version: Login IP & Country Restriction 6.8.6\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/slicr\n"
 "Last-Translator: Iulia Cazan\n"
 "Language-Team: \n"
@@ -262,8 +262,8 @@ msgstr "Dacă sunt mai multe, separă IP-urile cu virgule."
 
 #: inc/setup-ips.php:51
 #: inc/setup-ips.php:80
-msgid "For IP ranges, use ~ (ex: 192.168.0.~)."
-msgstr "Pentru intervale de IP-uri, folosește ~ (de exemplu, 192.168.0.~)."
+msgid "For IPv4 ranges, use ~ (ex: 192.168.0.~ or 192.168.~.~)."
+msgstr "Pentru intervale IPv4, folosește ~ (de exemplu, 192.168.0.~ sau 192.168.~.~)."
 
 #: inc/setup-ips.php:68
 msgid "* means any IP, you must remove it from the list if you want to apply a restriction."

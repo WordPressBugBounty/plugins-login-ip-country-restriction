@@ -1,5 +1,10 @@
 == Changelog ==
 
+= 6.8.6 =
+* Tested up to 7.2
+* Added the extended IP range options, using ~ (tilde), for example 192.168.~.~
+* The extended IP ranges apply only to IPv4 addresses
+
 = 6.8.5 =
 * Tested up to 7.2
 * PHP 8.5 compatibility checks

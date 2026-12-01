@@ -3,7 +3,7 @@ Contributors: Iulia Cazan
 Tags: country restriction, login restriction, block country, block IP, country firewall
 Requires at least: 5.1
 Tested up to: 7.2
-Stable tag: 6.8.5
+Stable tag: 6.8.6
 Requires PHP: 7.4
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
@@ -82,9 +82,9 @@ None
 
 == Changelog ==
 
-= 6.8.5 =
+= 6.8.6 =
 * Tested up to 7.2
-* PHP 8.5 compatibility checks
-* Hardened the settings import: a value that is not an array (for example a string that looks serialized) is ignored, it would have been turned into an object when the setting is read
+* Added the extended IP range options, using ~ (tilde), for example 192.168.~.~
+* The extended IP ranges apply only to IPv4 addresses
 
 See the full [changelog](changelog.txt) for detailed information on changes made in the earlier versions.
